@@ -1,1 +1,537 @@
+# APPLANTICS – Multi-Tenant Tuition Management SaaS Platform
 
+## 1. Project Overview
+
+Develop a complete, production-ready, multi-tenant Tuition Management SaaS platform for the Sri Lankan education market.
+
+The platform must allow thousands of independent tuition teachers and educational institutes to register, manage students, organize classes, collect fees, track attendance, manage examinations, and distribute learning materials.
+
+**Core architecture:**
+- ONE Flutter mobile application for all users.
+- ONE Laravel REST API backend.
+- ONE MySQL database.
+- ONE Super Admin web dashboard for APPLANTICS.
+- Multi-tenant architecture with strict tenant data isolation.
+- Subscription-based business model.
+
+Do not develop separate mobile applications for teachers, students, parents, or cashiers.
+
+Do not include AI features.
+
+## 2. Technology Stack
+
+### Mobile Application
+- Flutter
+- Dart
+- Material Design 3
+- Riverpod or another structured state management solution
+- Dio for API communication
+- Firebase Cloud Messaging
+- QR code scanner
+
+### Backend
+- Laravel REST API
+- PHP
+- Laravel Sanctum
+- MySQL
+- Laravel queues and scheduled tasks
+- RESTful API architecture
+
+### Administration Dashboard
+- React or Laravel-based web dashboard
+- Responsive desktop and mobile interface
+
+### Integrations
+- PayHere payment gateway
+- Firebase notifications
+- SMS gateway
+- Cloud file storage
+- QR code generation and scanning
+
+## 3. Single Mobile Application – Role-Based Architecture
+
+Develop one Flutter application supporting these roles:
+
+1. Super Admin (web dashboard only)
+2. Institute Owner
+3. Teacher
+4. Student
+5. Parent
+6. Cashier
+
+After login, automatically display the appropriate dashboard according to the authenticated user's permissions.
+
+Users may have different roles in different institutes.
+
+If a user belongs to multiple institutes, provide an institute switcher.
+
+## 4. Multi-Tenant Architecture
+
+This is one of the most important requirements.
+
+Implement a shared MySQL database architecture using tenant_id.
+
+Each registered institute must have:
+- Unique tenant ID
+- Independent institute profile
+- Custom institute logo
+- Institute name
+- Contact details
+- Address
+- Independent students
+- Independent teachers
+- Independent classes
+- Independent payments
+- Independent attendance records
+- Independent examinations
+- Independent learning materials
+- Independent subscription
+
+### Security Requirements
+
+- Implement tenant identification middleware.
+- Validate tenant membership on every protected request.
+- Use Laravel policies and authorization.
+- Automatically scope tenant-owned database queries.
+- Use database foreign keys and composite constraints where appropriate.
+- Prevent cross-tenant access.
+- Never trust tenant IDs supplied by the mobile application without authorization.
+- Protect file downloads with authorization checks.
+- Implement audit logs for sensitive actions.
+
+One institute must never be able to access another institute's private information.
+
+## 5. Registration and Authentication
+
+### Teacher Registration
+
+Teachers can register using:
+- Full name
+- Email address
+- Mobile number
+- Password
+
+After registration:
+1. Verify email or mobile number.
+2. Create institute profile.
+3. Generate unique institute ID.
+4. Automatically assign institute owner permissions.
+5. Activate a 14-day free trial.
+6. Display the teacher dashboard.
+
+### Student Registration
+
+Students must join an institute using:
+- Institute invitation code
+- Invitation link
+- QR registration code
+
+Allow teachers to approve registrations when necessary.
+
+### Parent Registration
+
+Parents can register and link one or multiple children using secure invitations or student linking codes.
+
+Prevent unauthorized parent-child linking.
+
+## 6. Teacher Dashboard
+
+Create a premium dashboard with:
+
+- Total students
+- Active classes
+- Today's attendance
+- Monthly revenue
+- Outstanding payments
+- Upcoming classes
+- Upcoming examinations
+- Recent activities
+
+### Student Management
+- Register students
+- Edit student profiles
+- Student ID generation
+- Assign students to classes
+- Student contact information
+- Parent contact information
+- Bulk CSV/Excel import
+- Student status management
+- Student payment history
+
+### Class Management
+- Create multiple classes
+- Manage subjects
+- Grade management
+- Class schedules
+- Class capacity
+- Assign teachers
+- Manage class enrollment
+- Class announcements
+
+### Attendance Management
+- QR attendance scanning
+- Manual attendance
+- Attendance history
+- Present/absent/late status
+- Monthly attendance reports
+- Student attendance percentage
+- Parent attendance notifications
+
+### Fee Management
+- Monthly class fees
+- Different fee structures
+- Payment tracking
+- Paid/unpaid status
+- Outstanding fee reports
+- Digital payment receipts
+- Payment history
+- Payment reminders
+- Manual payment recording
+
+### Examination Management
+- Create examinations
+- Upload question papers
+- MCQ examinations
+- Record marks
+- Calculate rankings
+- Generate result sheets
+- Student performance reports
+
+### Learning Materials
+- Upload PDF notes
+- Upload videos
+- Share assignments
+- Organize materials by class
+- Control student access
+- Manage lesson resources
+
+## 7. Student Dashboard
+
+Create a simple, modern student experience.
+
+Features:
+- Student digital ID card
+- Enrolled classes
+- Class timetable
+- QR attendance
+- Attendance history
+- Fee status
+- Online payments
+- Payment receipts
+- Download notes
+- Watch recorded lessons
+- Examination results
+- Class rankings
+- Assignments
+- Announcements
+- Notifications
+
+Students must only access their own authorized institute and class information.
+
+## 8. Parent Dashboard
+
+Parents must be able to manage multiple children under one account.
+
+Features:
+- Child profiles
+- Attendance monitoring
+- Payment history
+- Outstanding fees
+- Examination results
+- Student performance reports
+- Class timetable
+- Notifications
+- Payment receipts
+
+## 9. Subscription Management System
+
+Build a complete subscription system managed centrally by APPLANTICS.
+
+### Subscription Packages
+
+Create configurable packages:
+
+Starter:
+- Rs. 1,500/month
+- Up to 100 students
+- Up to 3 classes
+- Basic attendance
+- Fee management
+- Basic reports
+
+Standard:
+- Rs. 3,500/month
+- Up to 500 students
+- Up to 15 classes
+- QR attendance
+- Examination management
+- Parent portal
+- Advanced reports
+
+Professional:
+- Rs. 7,500/month
+- Up to 2,000 students
+- Unlimited classes
+- Advanced reports
+- All standard features
+- Priority support
+
+Enterprise:
+- Custom pricing
+- Custom student limits
+- Multiple branches
+- Advanced management features
+
+Prices, limits and features must be configurable from the Super Admin dashboard. Do not hardcode subscription prices into application logic.
+
+Support monthly and annual billing.
+
+### Free Trial
+
+- Give new institutes a 14-day free trial.
+- Activate the trial automatically.
+- Display remaining trial days.
+- Send expiry reminders.
+- Allow upgrading at any time.
+
+### Subscription Lifecycle
+
+Implement:
+- Trial
+- Active
+- Payment pending
+- Past due
+- Grace period
+- Expired
+- Suspended
+- Cancelled
+
+Allow configurable grace periods.
+
+Never delete institute data when a subscription expires.
+
+After expiry, restrict premium features according to the subscription policy while allowing the institute to renew and access its records.
+
+## 10. Payment Gateway Integration
+
+Integrate PayHere.
+
+Payment workflow:
+
+1. Teacher selects a package.
+2. Backend creates a pending subscription/payment record.
+3. Backend generates a secure PayHere payment request.
+4. Teacher completes payment.
+5. PayHere sends payment notification to Laravel.
+6. Laravel verifies the payment signature and transaction details.
+7. Backend activates or renews the subscription.
+8. Mobile app displays payment success.
+
+Important:
+- Never trust payment success based only on a frontend redirect.
+- Verify payment notifications server-side.
+- Prevent duplicate transaction processing.
+- Implement idempotency.
+- Store transaction references.
+- Maintain payment history.
+
+Also implement manual bank transfer payments with receipt uploads and Super Admin approval.
+
+## 11. Subscription Expiry Automation
+
+Use Laravel Scheduler and queued notifications.
+
+Example workflow:
+
+- 7 days before expiry: reminder.
+- 3 days before expiry: reminder.
+- 1 day before expiry: reminder.
+- On expiry: payment reminder.
+- During grace period: limited access.
+- After grace period: apply subscription restrictions.
+- After verified payment: automatically reactivate.
+
+## 12. APPLANTICS Super Admin Dashboard
+
+Develop a separate secure web dashboard.
+
+### Overview
+- Total registered institutes
+- Active subscriptions
+- Trial accounts
+- Expired subscriptions
+- Monthly recurring revenue
+- Total students
+- Total users
+- Recent registrations
+
+### Institute Management
+- View all institutes
+- Search institutes
+- View institute details
+- Activate/suspend accounts
+- View subscription status
+- Extend subscriptions
+- Grant free subscriptions
+- Manage support requests
+
+### Package Management
+- Create subscription packages
+- Edit prices
+- Configure student limits
+- Configure class limits
+- Enable/disable features
+- Create promotional offers
+
+### Payment Management
+- View all transactions
+- Verify bank transfers
+- View payment history
+- Manage failed payments
+- Generate financial reports
+
+### System Management
+- Manage administrators
+- System settings
+- Notification templates
+- Audit logs
+- Platform analytics
+
+## 13. Notification System
+
+Implement:
+- Push notifications
+- SMS notifications
+- In-app notifications
+
+Notification events:
+- New student registration
+- Class reminders
+- Attendance updates
+- Payment reminders
+- Payment confirmation
+- Examination announcements
+- Examination results
+- New learning materials
+- Subscription expiry
+- Subscription renewal
+
+## 14. Mobile Application UI/UX
+
+Design a premium modern education SaaS application.
+
+Requirements:
+- Modern Material Design 3
+- Professional education branding
+- Clean dashboard layouts
+- Modern typography
+- Consistent iconography
+- Smooth navigation
+- Attractive cards
+- Charts and statistics
+- Bottom navigation
+- Search and filters
+- Dark and light modes
+- Responsive layouts
+
+Support:
+- English
+- Sinhala
+- Tamil
+
+Create different dashboard experiences for each role while maintaining consistent branding.
+
+Avoid overcrowded interfaces and outdated design patterns.
+
+## 15. Database Design
+
+Create normalized database tables with appropriate relationships and indexes.
+
+Core tables:
+
+- tenants
+- users
+- tenant_users
+- plans
+- subscriptions
+- subscription_payments
+- subscription_logs
+- students
+- parents
+- student_parents
+- classes
+- subjects
+- class_students
+- attendance
+- payments
+- payment_receipts
+- exams
+- exam_results
+- learning_materials
+- assignments
+- notifications
+- invitations
+- audit_logs
+
+Include tenant_id on tenant-owned records and enforce tenant-aware relationships.
+
+Use migrations, seeders, factories and database constraints.
+
+## 16. Development Standards
+
+- Build real functional screens, not static mockups.
+- Implement working API integrations.
+- Use modular architecture.
+- Use reusable Flutter components.
+- Implement secure authentication.
+- Implement role-based authorization.
+- Implement tenant isolation.
+- Add pagination and filtering.
+- Validate inputs on frontend and backend.
+- Handle API errors.
+- Add loading, empty and success states.
+- Secure file uploads.
+- Use database transactions for financial operations.
+- Implement logging and monitoring.
+- Write automated tests.
+- Document all API endpoints.
+
+## 17. Development Phases
+
+Develop in the following order:
+
+Phase 1: Laravel project setup, authentication and multi-tenancy.
+
+Phase 2: Institute registration, user memberships and invitation system.
+
+Phase 3: Subscription plans, free trial and payment integration.
+
+Phase 4: Student and teacher management.
+
+Phase 5: Class and subject management.
+
+Phase 6: QR attendance.
+
+Phase 7: Fee management and receipts.
+
+Phase 8: Examination management and learning materials.
+
+Phase 9: Flutter role-based mobile application.
+
+Phase 10: Super Admin web dashboard.
+
+Phase 11: Notifications, reports and localization.
+
+Phase 12: Security testing, performance optimization and production deployment.
+
+Complete and test each phase before moving to the next.
+
+## Final Objective
+
+Build a commercially viable, scalable multi-tenant Tuition Management SaaS platform owned by APPLANTICS (PVT) LTD.
+
+The final product must use one mobile application for all user roles and one centralized Laravel backend serving thousands of independent tuition institutes.
+
+Prioritize security, reliability, subscription automation, tenant isolation and excellent user experience.
+
+Do not introduce unnecessary AI features or separate mobile applications.
